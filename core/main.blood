@@ -1,0 +1,31 @@
+namespace core
+
+// direction zero signals natural end. Repeat 1 = queue, 2 = track.
+@export("advance")
+pub fn advance(index: i32, count: i32, direction: i32, repeat_mode: i32, random_slot: i32) -> i32 {
+    if count <= 0i32 { return -1i32 }
+    if index < 0i32 || index >= count { return 0i32 }
+    if direction == 0i32 && repeat_mode == 2i32 { return index }
+    if direction < 0i32 {
+        if index == 0i32 { return count - 1i32 }
+        return index - 1i32
+    }
+    if random_slot >= 0i32 && random_slot < count - 1i32 {
+        if random_slot >= index { return random_slot + 1i32 }
+        return random_slot
+    }
+    if index == count - 1i32 {
+        if direction == 0i32 && repeat_mode == 0i32 { return -1i32 }
+        return 0i32
+    }
+    index + 1i32
+}
+
+test "queue boundaries and shuffle" {
+    assert advance(0,0,1,0,-1) == -1
+    assert advance(2,3,0,0,-1) == -1
+    assert advance(2,3,0,1,-1) == 0
+    assert advance(1,3,0,2,0) == 1
+    assert advance(1,3,1,0,1) == 2
+    assert advance(0,3,-1,0,-1) == 2
+}

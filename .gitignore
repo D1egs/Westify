@@ -1,0 +1,6 @@
+.test/
+out/
+*.zip
+*.exe
+*.dll
+*.pdb

@@ -1,0 +1,34 @@
+<Window xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" Title="Westify" Background="Black" Foreground="White" Width="1060" Height="685" MinWidth="780" MinHeight="480" WindowStartupLocation="CenterScreen" FontFamily="Segoe UI" FontSize="15" AllowDrop="True">
+<Window.Resources>
+<SolidColorBrush x:Key="Accent" Color="#00ED68"/>
+</Window.Resources>
+<DockPanel Margin="16">
+<DockPanel DockPanel.Dock="Bottom" Margin="0,14,0,0">
+<StackPanel DockPanel.Dock="Top" Orientation="Horizontal" HorizontalAlignment="Center">
+<Button Style="{DynamicResource PlayerIconButton}" Name="Shuffle" Content="Shuffle"/><Button Style="{DynamicResource PlayerIconButton}" Name="Prev" FontFamily="Segoe MDL2 Assets" Content="&#xE892;" ToolTip="Previous"/><Button Name="Play" Style="{DynamicResource PlayerPlayPauseButton}" FontFamily="Segoe MDL2 Assets" Content="&#xE768;" ToolTip="Play or pause"/><Button Style="{DynamicResource PlayerIconButton}" Name="Next" FontFamily="Segoe MDL2 Assets" Content="&#xE893;" ToolTip="Next"/><Button Style="{DynamicResource PlayerIconButton}" Name="Repeat" Content="Repeat off"/><Button Style="{DynamicResource PlayerIconButton}" Name="Like" Content="♡" ToolTip="Like current track"/>
+<Slider Name="Volume" Width="95" VerticalAlignment="Center" Margin="12,0" Maximum="1" Value=".65" ToolTip="Volume"/>
+<Button Style="{DynamicResource PlayerIconButton}" Name="Mini" Content="Mini"/>
+</StackPanel>
+<TextBlock Name="Now" Width="180" TextTrimming="CharacterEllipsis" Text="Nothing playing" Margin="6"/>
+<TextBlock DockPanel.Dock="Right" Name="Time" Margin="6" Text="0:00 / 0:00"/>
+<Slider Name="Seek" VerticalAlignment="Center" IsMoveToPointEnabled="True"/>
+</DockPanel>
+<DockPanel Name="Body">
+<StackPanel Width="173" Margin="0,0,16,0">
+<StackPanel Orientation="Horizontal" Margin="0,7,0,30"><Image Name="Logo" Width="44"/><TextBlock FontSize="26" FontWeight="Bold" VerticalAlignment="Center" Text=" Westify"/></StackPanel>
+<Button Name="All" Content="Your library"/><Button Name="Liked" Content="Liked songs"/><Button Name="Recent" Content="Recently played"/><Button Name="Popular" Content="Most played"/><Button Name="Queue" Content="Play queue"/>
+<Button Name="Color" Style="{DynamicResource SidebarNavButton}" Content="Change accent" Margin="3,25,3,3"/>
+</StackPanel>
+<Border CornerRadius="14" Background="#101010" Padding="24">
+<DockPanel>
+<DockPanel DockPanel.Dock="Top">
+<Button DockPanel.Dock="Right" Name="Add" Style="{DynamicResource PrimaryButton}" Margin="8,0,0,0" Background="{DynamicResource Accent}" Foreground="Black" FontWeight="SemiBold" Content="+ Add music"/>
+<Button DockPanel.Dock="Right" Name="Folder" Content="Add folder"/>
+<TextBlock Name="Heading" FontWeight="Bold" FontSize="26"/>
+</DockPanel>
+<TextBox DockPanel.Dock="Top" Name="Search" Margin="0,18,0,10" Padding="12,8" Background="#222" Foreground="White" CaretBrush="White" BorderThickness="0" ToolTip="Search by file name (Ctrl+F)" AutomationProperties.Name="Search tracks"/>
+<TextBlock Name="Info" Foreground="#bbb" DockPanel.Dock="Top" Margin="0,0,0,12"/>
+<Grid><ListBox Name="Songs" Background="Transparent" BorderThickness="0" Foreground="White" ScrollViewer.HorizontalScrollBarVisibility="Disabled"/>
+<StackPanel Name="Empty" VerticalAlignment="Center" HorizontalAlignment="Center" IsHitTestVisible="False"><TextBlock Name="Hint" TextAlignment="Center" FontWeight="Bold" FontSize="23"/><TextBlock Name="Help" TextAlignment="Center" Margin="0,9" Foreground="#bbb"/></StackPanel></Grid>
+</DockPanel></Border></DockPanel></DockPanel></Window>
+
