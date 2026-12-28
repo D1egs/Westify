@@ -2,33 +2,33 @@
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Westify — Local music for Windows</title>
 <link rel="icon" href="logo.png"><link rel="stylesheet" href="style.css">
-<header><a class="brand" href="#"><img src="logo.png" alt="">Westify</a><nav><a href="#listen">Try it</a><a href="#guide">FAQ</a><a href="https://github.com/D1egs/Westify">GitHub ↗</a></nav><a class="pill" href="#download">Get Westify ↓</a></header>
+<header><div class="bar"><a class="brand" href="#"><img src="logo.png" alt="">Westify</a>
+<nav><a href="#listen">Web player</a><a href="#release">Changelog</a><a href="#guide">FAQ</a></nav>
+<a class="source" href="https://github.com/D1egs/Westify">GitHub ↗</a><a class="pill" href="#download">Download</a></div></header>
 <main>
-<section id="download">
+<section id="download"><canvas id="wave" aria-hidden="true"></canvas>
 <div class="intro">
-<small><i></i> WINDOWS PREVIEW &nbsp; / &nbsp; 0.1.0</small>
-<h1>Your music.<br><em>Your rules.</em></h1>
-<p>A free, open-source player for your local music.<br>No ads, no accounts. Just press play.</p>
-<div class="actions"><a class="pill green" href="https://github.com/D1egs/Westify/releases/download/v0.1.0/Westify-win-x64.zip"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M0 2L8 1V8H0ZM9 1L18 0V8H9ZM0 9H8V17L0 16ZM9 9H18V18L9 17Z"/></svg>Download for Windows</a><a class="try" href="#listen">Try it here ↓</a></div>
-<div class="note">Windows 10 & 11 &nbsp; · &nbsp; x64 &nbsp; · &nbsp; Portable ZIP</div>
-</div>
-<img id="hero" src="headphones.png" alt="Black studio headphones rimmed in green">
-</section>
-<section id="listen">
-<small>01 &nbsp; / &nbsp; LIVE PLAYER</small>
-<h2>Hear it for yourself.</h2>
-<p>Choose a track to light up the spectrum. Your file stays on this device.</p>
+<a class="badge" href="#release"><i></i>v0.2.0 preview <span>Saved playlists and queue editing</span> →</a>
+<h1>Music from<br><em>your own library.</em></h1>
+<p>Westify is a free, open-source music player for Windows. Put your local files into playlists and listen offline, without an account or ads.</p>
+<div class="actions"><a class="pill" href="https://github.com/D1egs/Westify/releases/download/v0.2.0/Westify-win-x64.zip"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Download for Windows</a><a class="pill ghost" href="#listen">▷ &nbsp;Open web player</a></div>
+<div class="note">Windows 10 / 11 &nbsp; • &nbsp; x64 &nbsp; • &nbsp; Unsigned portable ZIP</div>
+</div></section>
+<section id="listen"><h2>Web player</h2>
+<p>Drop audio files here to build a temporary queue. Files stay on this device.</p>
 <div id="deck">
-<canvas width="1200" height="220" aria-label="Audio frequency spectrum"></canvas>
-<div class="actions"><button class="pill green" id="pick">＋ Choose audio</button><strong id="track" aria-live="polite">or drop a file here</strong></div>
-<input type="file" accept="audio/*" hidden><audio controls hidden></audio>
-</div>
-</section>
-<section id="guide"><small>02 &nbsp; / &nbsp; QUICK GUIDE</small><h2>Before you listen.</h2>
-<details><summary>How do I install Westify?</summary><p>Extract the ZIP and open Westify.exe with QueueCore.dll in the same folder. This early build is unsigned. It uses .NET Framework 4.8 and Windows media components.</p></details>
-<details><summary>How do I build my library?</summary><p>Drop files into the app or select Add folder. Double-click a song to play the list. Right-click a title to save a favorite or add it to your queue. Use Ctrl+F to search by filename.</p></details>
-<details><summary>What can I play?</summary><p>The Windows preview accepts local MP3, WAV, FLAC, AAC, M4A and WMA files. Playback depends on your installed codecs. Streaming services aren't connected. The web demo uses your browser’s audio support.</p></details>
-<details><summary>Where is my listening history stored?</summary><p>The desktop app saves paths, favorites and listening stats in a local SQLite database under %LOCALAPPDATA%/Westify. The browser demo forgets your track when you close the page.</p></details>
-</section></main>
-<footer><a class="brand" href="#"><img src="logo.png" alt="">Westify</a><a href="https://github.com/D1egs/Westify">Source code ↗</a><a href="#">Back to top ↑</a></footer>
+<div class="line"><strong id="track" aria-live="polite">No track selected</strong><button class="pill" id="pick">＋ Add files</button></div>
+<canvas id="spectrum" width="960" height="96" hidden aria-label="Frequency spectrum"></canvas><input type="file" accept="audio/*" multiple hidden><audio controls hidden></audio>
+<div id="controls" hidden><button id="prev">Previous</button><button id="next">Next</button><button id="repeat" aria-pressed="false">Repeat queue</button><button id="clear">Clear</button></div>
+<div id="queue"></div>
+</div></section>
+<section id="release"><h2>Windows preview</h2><h3>0.2.0 &nbsp; · &nbsp; Playlists and queues</h3>
+<p>Type a name next to + in the sidebar to save a playlist. Right-click a song to add it, play it next or remove it from the queue.</p>
+<h3>0.1.0 &nbsp; · &nbsp; Local library</h3><p>Import folders, search filenames, save favorites and revisit recently played tracks. Switch to Mini to keep the controls on top.</p>
+<p>Still in development. Streaming, synced lyrics, cloud accounts, social features and AI are unavailable.</p></section>
+<section id="guide"><h2>FAQ</h2>
+<details><summary>How do I install Westify?</summary><p>Extract the entire ZIP and open Westify.exe with QueueCore.dll alongside it. The preview is unsigned. It uses .NET Framework 4.8 and Windows media components.</p></details>
+<details><summary>Which formats can I play?</summary><p>The Windows preview accepts local MP3, WAV, FLAC, AAC, M4A and WMA files. Playback depends on your installed codecs. The web player uses your browser’s audio support.</p></details>
+<details><summary>Where is my library stored?</summary><p>The Windows app saves paths, playlists, favorites and listening stats under %LOCALAPPDATA%/Westify. The browser forgets your queue when you close this page.</p></details></section>
+</main><footer class="bar"><a class="brand" href="#"><img src="logo.png" alt="">Westify</a><a href="https://github.com/D1egs/Westify">View on GitHub ↗</a></footer>
 <script src="player.js"></script></html>

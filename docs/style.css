@@ -1,45 +1,60 @@
 *{box-sizing:border-box}
-:root{color-scheme:dark;--green:#00ee67;scroll-behavior:smooth}
-body{margin:auto;width:min(88%,1210px);background:#000;color:white;font:16px 'Segoe UI',Arial,sans-serif}
-header,footer,nav,.actions,.brand,.pill{display:flex;align-items:center}
-header,footer{height:94px;justify-content:space-between;border-bottom:1px solid #222}
-footer{border:0}
-a,button{color:inherit;text-decoration:none;cursor:pointer;transition:color .25s,transform .25s,background .25s}
-a:hover{color:var(--green)}
-.brand{font-size:26px;font-weight:750;letter-spacing:-1.3px;gap:7px}
-.brand img{width:44px}
-nav{gap:38px;color:#ccc;font-weight:500;font-size:15px}
-.pill{font:600 15px 'Segoe UI',sans-serif;border-radius:40px;padding:12px 22px;background:#151515;border:1px solid #333;gap:11px}
-.pill:hover{transform:translateY(-3px);background:#272727;color:white}
-.green{background:var(--green);color:black;border:none;padding:18px 26px;font-size:16px}
-.green:hover{background:#5aff9d;color:black}
-section{padding:90px 0;border-bottom:1px solid #252525}
-#download{position:relative;display:flex;align-items:center;min-height:min(760px,81vh);padding:7vw 0}
-.intro{z-index:1;animation:enter .8s ease-out}
-@keyframes enter{from{opacity:0;transform:translateY(18px)}}
-#hero{position:absolute;right:-3%;width:53%;max-height:95%;object-fit:contain;transition:transform .65s cubic-bezier(.2,.7,.2,1);mask-image:radial-gradient(ellipse,#000 63%,transparent 73%)}
-small{font:600 12px monospace;letter-spacing:1.6px;color:var(--green)}
-i{display:inline-block;background:currentColor;width:8px;height:8px;border-radius:100%;margin-right:8px;box-shadow:0 0 13px #00ee6777}
-h1,h2{font-family:Arial,sans-serif;font-size:clamp(54px,7.6vw,108px);letter-spacing:-.075em;line-height:.98;margin:30px 0}
-em{font-style:normal;color:var(--green)}
-p{color:#aaa;font-size:clamp(17px,1.4vw,21px);line-height:1.6;margin:0 0 34px}
-.actions{gap:28px;font-weight:600}
-.note{font-size:13px;margin-top:18px;color:#999}
-h2{font-size:clamp(40px,5vw,72px);margin:22px 0}
-#deck{padding:3vw;background:#0c0c0c;border:1px solid #282828;border-radius:22px}
-canvas,audio{width:100%;margin:16px 0}
-strong{color:#aaa;overflow-wrap:anywhere;font-weight:400}
-summary{cursor:pointer;font-size:21px;padding:26px 0;list-style:none}
-summary:after{content:'+';float:right;color:var(--green)}
+:root{color-scheme:dark;scroll-behavior:smooth;scroll-padding-top:65px}
+body{margin:0;background:#000;color:#eee;font:16px 'Segoe UI',sans-serif}
+header{position:sticky;top:0;background:#000d;backdrop-filter:blur(16px);border-bottom:1px solid #222;z-index:3}
+.bar,nav,.brand,.pill,.actions,.line,.badge{display:flex;align-items:center}
+.bar{margin:auto;width:min(90%,1250px);height:65px;gap:26px}
+nav{gap:25px;margin-right:auto}
+.brand{font-size:24px;letter-spacing:-1px;font-weight:700;gap:7px;color:white}
+.brand img{width:35px}
+a,button{color:#aaa;text-decoration:none;cursor:pointer;transition:color .2s,transform .25s,background .25s}
+button{background:none;border:none;font:inherit;padding:9px}
+a:hover,button:hover{color:white}
+.pill{background:#f5f5f5;color:#050505;font-size:15px;font-weight:600;gap:10px;padding:11px 20px;border-radius:32px}
+.pill:hover{transform:translateY(-2px);background:white;color:black}
+section:not(:first-child){width:min(90%,880px);margin:auto;padding:74px 0;border-top:1px solid #222}
+#download{position:relative;min-height:max(670px,calc(100svh - 65px));display:grid;place-items:center;text-align:center;overflow:hidden}
+canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.intro{position:relative;padding:60px 16px 110px;animation:enter .75s ease-out}
+@keyframes enter{from{transform:translateY(14px);opacity:.2}}
+.badge{width:fit-content;margin:auto;gap:10px;padding:8px 15px;border-radius:30px;background:#080808e0;border:1px solid #292929;font-size:14px}
+i{width:7px;height:7px;border-radius:100%;background:#20e77b;box-shadow:0 0 12px #00ee6777}
+h1,h2{font-family:Georgia,serif;font-weight:400;letter-spacing:-.06em;line-height:.98;font-size:clamp(64px,7.6vw,112px);margin:28px 0;background:linear-gradient(white 35%,#aaa);background-clip:text;color:transparent}
+p{font-size:19px;color:#aaa;line-height:1.55;max-width:660px}
+.intro p{margin:0 auto 32px;max-width:570px}
+.actions{justify-content:center;gap:12px}
+.actions .pill{padding:15px 24px;font-size:16px}
+.ghost{background:#0009;border:1px solid #484848;color:white}
+.note{font-size:14px;margin-top:20px;color:#929292}
+h2{font-size:56px;margin:0 0 24px}
+h3{margin:35px 0 0}
+#deck{padding:24px;background:#0d0d0d;border:1px solid #282828;border-radius:18px}
+.line,footer{justify-content:space-between;gap:15px}
+strong{overflow-wrap:anywhere}
+#pick{flex:none}
+audio{width:100%;margin:18px 0 6px}
+#queue{max-height:320px;overflow:auto}
+#queue .line{border-top:1px solid #242424}
+#queue button:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;text-align:left}
+[aria-pressed=true],[aria-current=true]{color:#39ed86}
+summary{cursor:pointer;font-size:20px;padding:23px 0;list-style:none}
+summary:after{content:'+';float:right}
 details[open] summary:after{content:'−'}
 details{border-bottom:1px solid #222}
-details p{max-width:740px;animation:enter .4s}
-@media(max-width:850px){
-#download{flex-direction:column;text-align:center;padding:56px 0 12px}
-#hero{position:relative;width:min(95%,460px);right:auto;margin-top:28px}
-h1{font-size:clamp(46px,14vw,85px)}
-header{height:76px}nav{display:none}.brand{font-size:21px}.brand img{width:35px}
-.actions{flex-wrap:wrap;justify-content:center;gap:18px}.green{padding:15px 20px}
-section{padding:58px 0}footer{font-size:12px}summary{font-size:17px}#deck{padding:24px 12px}
+details p{animation:enter .3s}
+@media(max-width:760px){
+nav,.source,.badge span{display:none}.bar{justify-content:space-between}
+#download{min-height:calc(100svh - 65px)}
+.intro{padding:72px 14px 90px}
+h1{font-size:clamp(41px,12.4vw,82px)}
+h2{font-size:42px}
+p{font-size:17px}
+.actions{flex-direction:column}.actions .pill{width:245px;justify-content:center}
+.note{font-size:12px}
+#deck{padding:14px}#controls{font-size:14px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+h1,h2{padding:.06em .12em .22em;margin-bottom:12px}
+#spectrum{position:static;height:96px;margin-top:12px}
+@media(max-width:760px){.intro{width:100%}h1{font-size:11.6vw}#wave{opacity:.52}}
+@media(max-width:760px){.actions .pill{width:min(270px,100%);padding:15px 12px}}

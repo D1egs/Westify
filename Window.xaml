@@ -14,20 +14,24 @@
 <Slider Name="Seek" VerticalAlignment="Center" IsMoveToPointEnabled="True"/>
 </DockPanel>
 <DockPanel Name="Body">
-<StackPanel Width="173" Margin="0,0,16,0">
+<ScrollViewer Width="192" Margin="0,0,12,0" VerticalScrollBarVisibility="Auto"><StackPanel>
 <StackPanel Orientation="Horizontal" Margin="0,7,0,30"><Image Name="Logo" Width="44"/><TextBlock FontSize="26" FontWeight="Bold" VerticalAlignment="Center" Text=" Westify"/></StackPanel>
 <Button Name="All" Content="Your library"/><Button Name="Liked" Content="Liked songs"/><Button Name="Recent" Content="Recently played"/><Button Name="Popular" Content="Most played"/><Button Name="Queue" Content="Play queue"/>
+<Separator Margin="6,14" Background="#333"/>
+<DockPanel><Button Name="Create" DockPanel.Dock="Right" Content="+" ToolTip="Create playlist"/><TextBox Name="NameBox" MaxLength="60" ToolTip="New playlist name" Margin="0,0,4,0"/></DockPanel>
+<TextBlock Margin="8,12,0,5" Foreground="#bbb" Text="Playlists"/>
+<StackPanel Name="Lists"/>
 <Button Name="Color" Style="{DynamicResource SidebarNavButton}" Content="Change accent" Margin="3,25,3,3"/>
 </StackPanel>
-<Border CornerRadius="14" Background="#101010" Padding="24">
+</ScrollViewer><Border CornerRadius="14" Background="#101010" Padding="24">
 <DockPanel>
 <DockPanel DockPanel.Dock="Top">
 <Button DockPanel.Dock="Right" Name="Add" Style="{DynamicResource PrimaryButton}" Margin="8,0,0,0" Background="{DynamicResource Accent}" Foreground="Black" FontWeight="SemiBold" Content="+ Add music"/>
 <Button DockPanel.Dock="Right" Name="Folder" Content="Add folder"/>
-<TextBlock Name="Heading" FontWeight="Bold" FontSize="26"/>
+<TextBlock Name="Heading" TextTrimming="CharacterEllipsis" FontWeight="Bold" FontSize="26"/>
 </DockPanel>
 <TextBox DockPanel.Dock="Top" Name="Search" Margin="0,18,0,10" Padding="12,8" Background="#222" Foreground="White" CaretBrush="White" BorderThickness="0" ToolTip="Search by file name (Ctrl+F)" AutomationProperties.Name="Search tracks"/>
-<TextBlock Name="Info" Foreground="#bbb" DockPanel.Dock="Top" Margin="0,0,0,12"/>
+<TextBlock Name="Info" TextWrapping="Wrap" Foreground="#bbb" DockPanel.Dock="Top" Margin="0,0,0,12"/>
 <Grid><ListBox Name="Songs" Background="Transparent" BorderThickness="0" Foreground="White" ScrollViewer.HorizontalScrollBarVisibility="Disabled"/>
 <StackPanel Name="Empty" VerticalAlignment="Center" HorizontalAlignment="Center" IsHitTestVisible="False"><TextBlock Name="Hint" TextAlignment="Center" FontWeight="Bold" FontSize="23"/><TextBlock Name="Help" TextAlignment="Center" Margin="0,9" Foreground="#bbb"/></StackPanel></Grid>
 </DockPanel></Border></DockPanel></DockPanel></Window>
